@@ -9,8 +9,14 @@
     "lint": "pnpm -r lint",
     "clean": "pnpm -r clean",
     "changeset": "changeset",
-    "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish"
+    "changeset:version": "changeset version",
+    "changeset:publish": "changeset publish",
+    "release": "pnpm build && pnpm changeset:publish",
+    "release:public": "pnpm build && pnpm publish -r --filter \"@hilime/*\" --filter \"!@hilime-internal/*\"",
+    "release:utils": "pnpm build && pnpm publish --filter @hilime/utils",
+    "release:ui": "pnpm build && pnpm publish --filter @hilime/ui",
+    "release:tools": "pnpm build && pnpm publish --filter @hilime/eslint-config --filter @hilime/tsconfig",
+    "check:publishable": "pnpm ls --json -r | jq '.[] | select(.private != true) | .name'"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.1",

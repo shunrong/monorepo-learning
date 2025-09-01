@@ -1,0 +1,26 @@
+{
+  "name": "@hilime/eslint-config",
+  "version": "1.0.0",
+  "description": "共享的 ESLint 配置",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "react.js",
+    "node.js"
+  ],
+  "scripts": {
+    "test": "echo \"ESLint config test\"",
+    "lint": "echo \"Linting ESLint config\""
+  },
+  "keywords": ["eslint", "config", "hilime"],
+  "peerDependencies": {
+    "eslint": ">=8.0.0",
+    "@typescript-eslint/eslint-plugin": ">=6.0.0",
+    "@typescript-eslint/parser": ">=6.0.0",
+    "eslint-plugin-react": ">=7.0.0",
+    "eslint-plugin-react-hooks": ">=4.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

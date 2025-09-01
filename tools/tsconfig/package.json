@@ -1,0 +1,21 @@
+{
+  "name": "@hilime/tsconfig",
+  "version": "1.0.0",
+  "description": "共享的 TypeScript 配置",
+  "main": "base.json",
+  "files": [
+    "configs/*.json"
+  ],
+  "scripts": {
+    "test": "echo \"TypeScript config test\"",
+    "build": "echo \"No build needed for config package\""
+  },
+  "keywords": ["typescript", "config", "hilime"],
+  "peerDependencies": {
+    "typescript": ">=4.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "private": false
+}

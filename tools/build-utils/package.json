@@ -1,0 +1,24 @@
+{
+  "name": "@hilime-internal/build-utils",
+  "version": "1.0.0",
+  "description": "内部构建工具和脚本",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "private": true,
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "clean": "rimraf dist",
+    "test": "jest"
+  },
+  "dependencies": {
+    "fs-extra": "^11.1.1",
+    "glob": "^10.3.0",
+    "chalk": "^5.3.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.1",
+    "@types/fs-extra": "^11.0.4"
+  },
+  "keywords": ["build", "utils", "internal"]
+}

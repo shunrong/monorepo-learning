@@ -5,7 +5,10 @@
   "fixed": [],
   "linked": [],
   "access": "public",
-  "baseBranch": "main",
+  "baseBranch": "master",
   "updateInternalDependencies": "patch",
-  "ignore": ["web-app"]
+  "ignore": [
+    "web-app",
+    "@hilime-internal/build-utils"
+  ]
 }
