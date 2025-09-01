@@ -1,0 +1,33 @@
+{
+  "name": "@hilime/shared",
+  "version": "1.0.0",
+  "description": "共享类型定义和常量",
+  "main": "dist/index.js",
+  "module": "dist/index.esm.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "clean": "rimraf dist",
+    "test": "jest",
+    "lint": "eslint src --ext .ts"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.1",
+    "jest": "^29.7.0",
+    "@types/jest": "^29.5.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

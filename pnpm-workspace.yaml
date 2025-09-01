@@ -1,0 +1,7 @@
+packages:
+  # 所有在 packages 目录下的包
+  - 'packages/*'
+  # 应用程序目录
+  - 'apps/*'
+  # 工具和配置包
+  - 'tools/*'
