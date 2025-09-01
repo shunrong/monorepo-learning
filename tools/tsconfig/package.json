@@ -10,7 +10,11 @@
     "test": "echo \"TypeScript config test\"",
     "build": "echo \"No build needed for config package\""
   },
-  "keywords": ["typescript", "config", "hilime"],
+  "keywords": [
+    "typescript",
+    "config",
+    "hilime"
+  ],
   "peerDependencies": {
     "typescript": ">=4.9.0"
   },

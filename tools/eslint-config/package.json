@@ -12,7 +12,11 @@
     "test": "echo \"ESLint config test\"",
     "lint": "echo \"Linting ESLint config\""
   },
-  "keywords": ["eslint", "config", "hilime"],
+  "keywords": [
+    "eslint",
+    "config",
+    "hilime"
+  ],
   "peerDependencies": {
     "eslint": ">=8.0.0",
     "@typescript-eslint/eslint-plugin": ">=6.0.0",

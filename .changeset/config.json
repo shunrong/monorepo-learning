@@ -7,8 +7,5 @@
   "access": "public",
   "baseBranch": "master",
   "updateInternalDependencies": "patch",
-  "ignore": [
-    "web-app",
-    "@hilime-internal/build-utils"
-  ]
+  "ignore": ["web-app", "@hilime-internal/build-utils"]
 }
