@@ -1,0 +1,76 @@
+# GitHub Actions 自动发布配置
+# 文件位置: .github/workflows/release.yml
+
+name: Release Packages
+
+on:
+  push:
+    branches: [main]
+  # 也可以配置为 PR 合并时触发
+  # pull_request:
+  #   types: [closed]
+  #   branches: [main]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    # 只在有 changeset 文件时执行
+    if: contains(github.event.head_commit.message, 'changeset') || github.event_name == 'workflow_dispatch'
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0  # 获取完整历史用于 changeset
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build packages
+        run: pnpm build
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Create Release Pull Request or Publish
+        uses: changesets/action@v1
+        with:
+          # 发布命令
+          publish: pnpm changeset:publish
+          # 版本更新命令
+          version: pnpm changeset:version
+          # 提交信息
+          commit: "chore: release packages"
+          title: "chore: release packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Send notification
+        if: success()
+        run: |
+          echo "📦 包发布成功！"
+          echo "🔗 查看发布的包: https://www.npmjs.com/org/hilime"
+
+# 使用说明:
+# 1. 将此文件保存为 .github/workflows/release.yml
+# 2. 在 GitHub 仓库设置中添加 NPM_TOKEN secret
+# 3. 推送包含 changeset 的代码到 main 分支
+# 4. GitHub Actions 会自动构建、测试和发布
+
+# NPM_TOKEN 获取方式:
+# 1. 登录 npm 官网
+# 2. 进入 Access Tokens 页面
+# 3. 创建 Automation token
+# 4. 在 GitHub 仓库 Settings > Secrets 中添加 NPM_TOKEN
